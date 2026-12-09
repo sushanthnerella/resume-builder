@@ -4,7 +4,7 @@ Personal, single-user app: paste a job description → get a tailored resume in 
 fixed LaTeX template (`.tex` + PDF), an ATS score, and an optional cover letter.
 Every generation is saved under **Company → Role → Versions**.
 
-Status: **design only** — no application code yet.
+Status: **Phase 2 (core engine) built** — see `backend/README.md`.
 
 ---
 

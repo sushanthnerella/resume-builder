@@ -1,0 +1,12 @@
+{
+  "summary": "Backend engineer building Python and AWS services for LLM and RAG products.",
+  "skills": {"Languages": ["Python", "SQL", "Kubernetes"], "Cloud": ["AWS", "Docker"], "AI": ["RAG", "LLMs"]},
+  "experience": [{"id": "acme", "bullets": [
+    "Built a RAG search service over 2M documents using Python, FastAPI and OpenSearch",
+    "Reduced AWS Lambda costs by 35% by right-sizing memory and batching SQS events",
+    "Scaled throughput to 10,000 requests/sec"]}],
+  "projects": [{"id": "resumebot", "bullets": ["Designed a serverless AWS Step Functions pipeline that tailors resumes in under 30 seconds"]},
+               {"id": "ghost", "bullets": ["Invented project"]}],
+  "achievements": ["Winner, City Hackathon 2021"],
+  "jd_keywords": ["Python", "AWS", "Lambda", "Step Functions", "SQS", "LLM", "RAG", "Kubernetes", "Go", "FastAPI", "CI/CD", "observability"]
+}

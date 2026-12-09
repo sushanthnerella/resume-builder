@@ -1,0 +1,4 @@
+Senior Backend Engineer — AI Platform
+We need a backend engineer with strong Python and AWS (Lambda, Step Functions, SQS) experience
+to build LLM and RAG features. Kubernetes and Go are a plus. You'll own FastAPI services,
+CI/CD, and observability.

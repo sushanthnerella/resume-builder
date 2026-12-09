@@ -1,0 +1,24 @@
+{
+  "header": {"name": "Alex Doe", "email": "alex@example.com", "phone": "+1 555 0100", "location": "Remote",
+             "links": [{"label": "github.com/alexdoe", "url": "https://github.com/alexdoe"}]},
+  "summary_seeds": ["Backend engineer focused on Python, AWS and LLM applications."],
+  "experience": [
+    {"id": "acme", "company": "Acme Corp", "title": "Software Engineer", "start": "Jan 2023", "end": "Present",
+     "location": "Remote",
+     "bullets": ["Built a RAG search service over 2M documents using Python, FastAPI and OpenSearch",
+                 "Cut AWS Lambda costs by 35% by right-sizing memory and batching SQS events",
+                 "Mentored 3 interns on testing & CI practices"],
+     "tech": ["Python", "FastAPI", "OpenSearch", "AWS Lambda", "SQS", "Docker"]}
+  ],
+  "projects": [
+    {"id": "resumebot", "name": "Resume Builder", "tech": ["Next.js", "AWS Step Functions", "Bedrock"],
+     "bullets": ["Designed a serverless pipeline that tailors resumes to job descriptions in under 30 seconds"]},
+    {"id": "chess", "name": "Chess Engine", "tech": ["Rust"],
+     "bullets": ["Wrote a bitboard chess engine reaching 1800 Elo"]}
+  ],
+  "skills": {"Languages": ["Python", "TypeScript", "Rust", "SQL"],
+             "Cloud": ["AWS", "Docker", "Terraform"],
+             "AI": ["RAG", "LLMs", "Prompt Engineering"]},
+  "education": [{"school": "State University", "degree": "B.S. Computer Science", "start": "2018", "end": "2022"}],
+  "achievements": ["Winner, City Hackathon 2021"]
+}
