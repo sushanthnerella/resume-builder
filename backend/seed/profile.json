@@ -1,0 +1,62 @@
+{
+  "header": {
+    "name": "Nerella Sushanth",
+    "location": "Hyderabad, India",
+    "phone": "+91-9177961089",
+    "email": "sushanthneralla74@gmail.com",
+    "links": [
+      {"label": "LinkedIn", "url": "https://linkedin.com/in/sushanth-nerella-a76348260"},
+      {"label": "GitHub", "url": "https://github.com/sushanthnerella"}
+    ]
+  },
+  "summary": "AI Engineer who builds **Generative AI applications with LLMs, RAG and AI APIs** and integrates them into web and backend systems. Hands-on with **prompt engineering, embeddings and vector databases (ChromaDB)**, evaluating LLM responses for accuracy and relevance, and turning prototypes into production features in a hospital EMR serving **25,000+ patient records**. Strong Python, FastAPI, REST/JSON APIs and databases.",
+  "skills": [
+    {"category": "GenAI & LLMs", "items": ["Generative AI", "Prompt Engineering", "RAG", "Embeddings", "Vector Databases", "Open-weight LLMs (Qwen, Llama)", "Ollama", "llama.cpp", "GGUF Quantization", "Hugging Face Transformers", "LangChain (core)", "ChromaDB", "LLM Evaluation"]},
+    {"category": "ML & NLP", "items": ["Machine Learning", "Deep Learning", "NLP", "Supervised/Unsupervised Learning", "Pandas", "NumPy", "LoRA/QLoRA", "PyTorch", "Sentence-Transformers", "AI Agents", "Tool Calling", "OCR (PP-OCR)", "Computer Vision", "Face Recognition", "Whisper ASR"]},
+    {"category": "Backend & Data", "items": ["Python", "FastAPI", "REST APIs", "JSON", "Async Programming", "WebSockets", "SQL", "WebRTC", "MongoDB", "PostgreSQL", "Redis", "Playwright"]},
+    {"category": "Cloud & DevOps", "items": ["Docker", "Linux", "Nginx", "Caddy", "Cloudflare", "AWS (EC2)", "E2E Networks", "Tailscale"]},
+    {"category": "Frontend & Mobile", "items": ["React", "TypeScript", "Tailwind", "Kotlin Multiplatform", "Firebase"]}
+  ],
+  "experience": [
+    {
+      "id": "chakravue",
+      "company": "ChakraVue AI Pvt. Ltd., Hyderabad",
+      "title": "Technical Strategy Engineer",
+      "dates": "Oct 2025 – Present",
+      "bullets": [
+        "Led backend development as top committer on a hospital EMR deployed at **2 hospitals**, serving **25,000+ patients** and ~10 staff users per site.",
+        "Engineered a **hybrid RAG** pipeline with ChromaDB + MiniLM embeddings, BM25 + vector search, reciprocal rank fusion, MMR re-ranking and medical query expansion; **reduced hallucinations** via doctor-reviewed evaluation, output validators and rule-based fallbacks.",
+        "Developed tool-calling **AI agents** for finance (revenue, payroll, inventory, insurance; fraud and leakage rules) and procurement (price trends, stock forecasting, vendor scoring, auto purchase orders), computing every figure in code so the LLM only explains.",
+        "Optimized on-premise LLM inference (Ollama, GGUF) by tuning GPU offload, capping context at 8K to stop memory thrashing and disabling thinking mode to **cut latency**; enabled offline embeddings for air-gapped servers.",
+        "Automated invoice capture with PP-OCR and fuzzy matching at **80--90% field accuracy**, plus insurance pre-authorization PDF auto-fill, face-ID attendance, CCTV streaming and a scheduled SOP compliance engine.",
+        "Migrated production from AWS EC2 to on-prem to **E2E Networks**, **cutting hosting cost by ~70%**; configured Nginx, Cloudflare, Redis caching and rate limiting."
+      ]
+    },
+    {
+      "id": "vishwasri",
+      "company": "Vishwasri Technologies",
+      "title": "Data Science Intern",
+      "dates": "Jul 2025 – Oct 2025",
+      "bullets": [
+        "Designed log anomaly detection pipelines with Scikit-learn and PyTorch, and **optimized** MongoDB queries and APIs, **cutting dashboard latency by 30%**."
+      ]
+    }
+  ],
+  "projects": [
+    {"id": "emr-autotest", "name": "EMR AutoTest — Multi-Agent Testing Platform", "tech": "Python, Playwright, PostgreSQL, Docker",
+     "bullets": ["Architected discovery, planning, execution and analysis agents that read the EMR's OpenAPI spec and run Playwright end-to-end tests automatically."]},
+    {"id": "compute-pool", "name": "Laptop Compute Pool — Distributed AI Training", "tech": "FastAPI, Tailscale, LoRA, llama.cpp",
+     "bullets": ["Built a fault-tolerant compute cluster over Tailscale with chunk leases, retries, node quarantine and checkpoint/resume for LoRA fine-tuning, IndicTrans2 translation and llama.cpp inference."]},
+    {"id": "stat-llm", "name": "stat_llm — Fine-tuned Code LLM for Statistics", "tech": "Qwen2.5-Coder, QLoRA, scipy",
+     "bullets": ["Fine-tuned Qwen2.5-Coder-1.5B with QLoRA (SFT) to generate scipy/statsmodels statistical test code, guarded by a deterministic test selector and sized to run in 8 GB RAM."]},
+    {"id": "chakrameet", "name": "ChakraMeet — Secure Video Meetings", "tech": "FastAPI, React, WebRTC, LiveKit, AWS",
+     "bullets": ["Deployed invite-only video meetings with P2P and self-hosted LiveKit SFU modes on AWS EC2 (Caddy TLS, TURN), secured by CSRF-protected sessions, RBAC and audit logs."]}
+  ],
+  "education": [
+    {"degree": "B.E. in Information Technology", "school": "Matrusri Engineering College, Osmania University", "dates": "2021 – 2025", "extra": "GPA: 8.47 / 10"}
+  ],
+  "achievements": [
+    "Ranked Top 100 of 17,000+ participants at HackHazards 2025 with **VisualAid**, a voice assistant for the visually impaired (Whisper, vision LLM, Gmail, WhatsApp).",
+    "Won Project Expo at Matrusri Engineering College with **Secure Sathi**; **secured** Runner-Up at Smart MECS Hackathon 2024."
+  ]
+}

@@ -4,7 +4,11 @@ Personal, single-user app: paste a job description → get a tailored resume in 
 fixed LaTeX template (`.tex` + PDF), an ATS score, and an optional cover letter.
 Every generation is saved under **Company → Role → Versions**.
 
-Status: **design only** — no application code yet.
+Status: **built** (v1). Deviations from the original plan, for speed/simplicity:
+- Cover letter comes from the *same* single LLM call as the resume (cheaper, one call).
+- Frontend is a static Next.js export on **S3 + CloudFront** (deployed by CDK) instead of Amplify.
+- Profile is stored as one DynamoDB item (`USER#me`/`PROFILE`).
+- Pipeline = 3 Step Functions tasks (Tailor → Build → Finalize) with a one-page retry loop; all Lambdas share one container image.
 
 ---
 

@@ -1,0 +1,29 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=0.9in]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\begin{document}
+
+{\Large \textbf{((( h.name|e )))}} \\
+((( h.location|e ))) — ((( h.phone|e ))) — \href{mailto:((( h.email )))}{((( h.email|e )))}
+
+\vspace{6pt}
+((( date|e ))) \\
+Hiring Team, ((( company|e ))) \\
+Re: ((( role|e )))
+
+((( cl.greeting|e )))
+
+((* for p in cl.paragraphs *))
+((( p|e )))
+
+((* endfor *))
+((( cl.closing|e ))) \\
+((( h.name|e )))
+
+\end{document}

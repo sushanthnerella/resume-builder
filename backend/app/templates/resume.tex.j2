@@ -1,0 +1,70 @@
+((* macro bullets(items) *))
+\begin{itemize}
+((* for b in items *))
+    \item \textbf{((( b.verb|e )))} ((( b.text|e )))
+((* endfor *))
+\end{itemize}
+((* endmacro *))
+\documentclass[a4paper,10pt]{article}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=0.42in]{geometry}
+\usepackage{titlesec}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\setlist[itemize]{leftmargin=*,noitemsep,topsep=1pt,after=\vspace{2pt}}
+\renewcommand{\labelitemi}{\textbullet}
+\setlength{\parindent}{0pt}
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{((( h.name|e )))}} \\
+    ((( h.location|e ))) — ((( h.phone|e ))) — \href{mailto:((( h.email )))}{((( h.email|e )))} \\
+    ((* for l in h.links *))\href{((( l.url )))}{((( l.label|e )))}((* if not loop.last *)) $|$ ((* endif *))((* endfor *))
+
+\end{center}
+
+\section*{Summary}
+((( c.summary|e )))
+
+\section*{Skills}
+\begin{itemize}
+((* for s in c.skills *))
+    \item \textbf{((( s.category|e ))):} ((( s["items"]|map("e")|join(", ") )))
+((* endfor *))
+\end{itemize}
+
+\section*{Professional Experience}
+((* for x in experience *))
+\textbf{((( x.company|e )))} — \textit{((( x.title|e )))} \hfill ((( x.dates|e )))
+((( bullets(x.bullets) )))
+((* if not loop.last *))
+
+((* endif *))
+((* endfor *))
+
+\section*{Projects}
+((* for p in projects *))
+\textbf{((( p.name|e )))} \hfill \textit{((( p.tech|e )))}
+((( bullets(p.bullets) )))
+((* endfor *))
+
+\section*{Education}
+((* for ed in education *))
+\textbf{((( ed.degree|e )))}, ((( ed.school|e ))) \hfill ((( ed.dates|e )))((* if ed.extra *)) \quad ((( ed.extra|e )))((* endif *))
+
+((* endfor *))
+
+((* if c.achievements *))
+\section*{Achievements}
+((( bullets(c.achievements) )))
+((* endif *))
+
+\end{document}
