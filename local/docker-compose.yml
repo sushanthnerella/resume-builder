@@ -1,0 +1,38 @@
+# Local stack: API + DynamoDB Local + MinIO (S3).  Run from repo root:
+#   docker compose -f local/docker-compose.yml up --build
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath /data"
+    user: root
+    volumes: ["ddb-data:/data"]
+    ports: ["8001:8000"]
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: local
+      MINIO_ROOT_PASSWORD: localpassword
+    volumes: ["s3-data:/data"]
+    ports: ["9000:9000", "9001:9001"]
+
+  api:
+    build: { context: .., dockerfile: backend/Dockerfile }
+    depends_on: [dynamodb, minio]
+    ports: ["8000:8000"]
+    environment:
+      AWS_REGION: us-west-2
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: localpassword
+      DYNAMODB_ENDPOINT: http://dynamodb:8000
+      S3_ENDPOINT: http://minio:9000
+      S3_PUBLIC_ENDPOINT: http://localhost:9000
+      CREATE_RESOURCES: "1"
+      # FAKE_LLM=1 → no Bedrock calls (deterministic stub). Set 0 and mount real creds to use Bedrock:
+      FAKE_LLM: ${FAKE_LLM:-1}
+      CORS_ORIGINS: http://localhost:3000
+
+volumes:
+  ddb-data:
+  s3-data:

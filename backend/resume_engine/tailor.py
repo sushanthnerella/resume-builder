@@ -65,3 +65,28 @@ def tailor(profile: Profile, jd: str, company: str, role: str, *, model_id: str 
     system, user = build_messages(profile, jd, company, role, **kw)
     raw = call_bedrock(system, user, model_id=model_id, client=client)
     return TailoredResume.model_validate(parse_json(raw))
+
+
+_FAKE_STOP = {"we", "you", "our", "the", "and", "senior", "junior", "engineer", "i"}
+
+
+def fake_tailor(profile: Profile, jd: str, company: str, role: str, **_) -> TailoredResume:
+    """Deterministic stand-in for Bedrock (FAKE_LLM=1): copies profile content, no rewriting."""
+    jd_l = jd.lower()
+    skills = {c: i for c, i in profile.skills.items() if i}
+    kws = {s for s in profile.all_skills() if s.lower() in jd_l}
+    # plus capitalised/tech-looking JD tokens (e.g. "Kubernetes", "Go", "CI/CD"), so missing keywords show up
+    first_words = {m.group(1) for m in re.finditer(r"(?:^|[.!?\n]\s*)([A-Za-z]+)", jd)}
+    for tok in re.findall(r"\b[A-Z][A-Za-z0-9+#./-]*\b", jd):
+        if tok not in first_words and tok.lower() not in _FAKE_STOP:
+            kws.add(tok.rstrip("."))
+    kws = sorted(kws)
+    projects = sorted(profile.projects, key=lambda p: -p.priority)[:4]
+    return TailoredResume(
+        summary=(profile.summary_seeds[0] if profile.summary_seeds else ""),
+        skills=skills,
+        experience=[{"id": e.id, "bullets": e.bullets[:5]} for e in profile.experience],
+        projects=[{"id": p.id, "bullets": p.bullets[:3]} for p in projects],
+        achievements=profile.achievements,
+        jd_keywords=kws,
+    )

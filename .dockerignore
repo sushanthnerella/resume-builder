@@ -1,0 +1,6 @@
+.git
+reference
+**/out
+**/__pycache__
+**/.pytest_cache
+frontend/node_modules

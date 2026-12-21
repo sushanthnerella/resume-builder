@@ -4,7 +4,7 @@ Personal, single-user app: paste a job description → get a tailored resume in 
 fixed LaTeX template (`.tex` + PDF), an ATS score, and an optional cover letter.
 Every generation is saved under **Company → Role → Versions**.
 
-Status: **Phase 2 (core engine) built** — see `backend/README.md`.
+Status: **Phase 2 (core engine) and Phase 4 (API + DynamoDB + S3, local stack) built.** See `backend/README.md` and `local/README.md`.
 
 ---
 
@@ -101,11 +101,12 @@ once in CDK config).
 | Project | `USER#me` | `PROJ#<id>` | name, tagline, tech[], bullets[], links, priority |
 | Skill | `USER#me` | `SKILL#<category>` | items[] (the allowed-skills whitelist) |
 | Company | `USER#me` | `COMPANY#<slug>` | name, website, notes, createdAt |
-| Role | `COMPANY#<slug>` | `ROLE#<id>` | title, jdS3Key, status (draft/applied/interview/offer/rejected), appliedAt |
+| Role | `ROLE#<id>` | `META` | companySlug, title, jdKey, status (draft/applied/interview/offer/rejected), appliedAt, latestVersion, atsScore. GSI2 = `COMPANY#<slug>` for roles by company |
 | Version | `ROLE#<id>` | `VER#<ts>` | texKey, pdfKey, coverKey, atsScore, missingKeywords[], model, tweakInstruction, parentVersion |
 | Job | `JOB#<id>` | `JOB` | status (RUNNING/READY/FAILED), executionArn, versionRef, error |
 
-GSI1 (`status`, `appliedAt`) → "all applications by status / date" dashboard.
+GSI1 (`STATUS#<status>`, `updatedAt`) gives the dashboard's "all applications by status / date" view. GSI2 (`COMPANY#<slug>`, `createdAt`) lists a company's roles.
+As built, the Profile is stored as a single JSON item (`USER#me / PROFILE`) instead of one item per experience, project or skill. It's simpler and well under the 400 KB item limit.
 
 S3 layout: `s3://<bucket>/roles/<roleId>/<versionTs>/{jd.txt,resume.tex,resume.pdf,cover.tex,cover.pdf}`
 

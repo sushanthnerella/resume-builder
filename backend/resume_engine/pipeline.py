@@ -28,11 +28,12 @@ class Result:
 
 
 def run(profile: Profile, jd: str, company: str, role: str, *, compile_pdf: bool = True,
-        tailored: TailoredResume | None = None, **tailor_kw) -> Result:
+        tailored: TailoredResume | None = None, tailor_fn=None, **tailor_kw) -> Result:
+    tailor_fn = tailor_fn or tailor
     notes: list[str] = []
     hint = None
     for attempt in range(MAX_SHORTEN_LOOPS + 1):
-        t = tailored if (tailored and attempt == 0) else tailor(profile, jd, company, role,
+        t = tailored if (tailored and attempt == 0) else tailor_fn(profile, jd, company, role,
                                                                  shorten_hint=hint, **tailor_kw)
         t, violations = validate(profile, t)
         tex = render_resume(profile, t)
