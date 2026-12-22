@@ -30,7 +30,7 @@ npm run dev        # http://localhost:3000  (public/config.json has auth:false l
 To use the real model locally: remove `FAKE_LLM`, run `aws configure` with your keys, and set
 `$env:BEDROCK_REGION="us-west-2"` (the region where you enabled gpt-oss).
 
-Tests: `cd backend; pytest`.
+Tests: `cd backend; pip install -r requirements-dev.txt; pytest`.
 
 ## 2. AWS one-time setup
 
@@ -59,6 +59,15 @@ You get a temporary password by email; the login page asks you to set a permanen
 
 ## How the no-fabrication guard works
 
-The LLM returns JSON only. `backend/app/validate.py` then removes any skill not in your profile
-and drops bullets containing numbers not in that item's source bullets. Removed items show up as
-"validator notes"; JD skills you lack appear as **skill gaps**, never on the resume.
+The LLM returns JSON only. `backend/app/validate.py` then checks it against your profile:
+
+- **Skills** not in your profile are removed.
+- **Bullets and achievements** are dropped if they contain a number, named tool, missing JD skill,
+  leadership/award/seniority claim, or mostly new wording that the source entry doesn't support.
+- **Summary**: same checks; if it fails, your own profile summary is used.
+- **Cover letter**: checked sentence by sentence; unsupported sentences are removed.
+
+Everything removed shows up as "validator notes"; JD skills you lack appear as **skill gaps**. A note
+also flags a real skill of yours used in an entry that doesn't mention it. These are word-level rules,
+not understanding: a false claim built only from words in your profile can still pass, so read the
+resume and cover letter before sending.

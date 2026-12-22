@@ -47,7 +47,7 @@ def step_tailor(jid):
     if j.get("hint"):
         parts.append(f"LENGTH FIX: {j['hint']}")
     raw = llm.call(SYSTEM, "\n\n".join(parts), j.get("model"))
-    content, warnings = validate(raw, profile)
+    content, warnings = validate(raw, profile, jd=jd, company=j["companyName"], role=j["roleTitle"])
     db().put_blob(prefix(j) + "content.json", json.dumps(content, indent=1).encode())
     update_job(j, warnings=warnings)
 

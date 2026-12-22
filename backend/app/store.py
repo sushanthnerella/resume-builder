@@ -39,10 +39,13 @@ class _Local:
             self.db.write_text(json.dumps(d, indent=1))
 
     def get(self, pk, sk):
-        return self._load().get(f"{pk}|{sk}")
+        with self._lock:  # a write in progress leaves the file briefly empty
+            return self._load().get(f"{pk}|{sk}")
 
     def query(self, pk, prefix=""):
-        items = [v for v in self._load().values() if v["pk"] == pk and v["sk"].startswith(prefix)]
+        with self._lock:
+            d = self._load()
+        items = [v for v in d.values() if v["pk"] == pk and v["sk"].startswith(prefix)]
         return sorted(items, key=lambda i: i["sk"])
 
     def delete(self, pk, sk):

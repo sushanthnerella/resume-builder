@@ -17,6 +17,30 @@ function Field({ label, value, onChange, area }: { label: string; value: string;
   );
 }
 
+/** Text box over a parsed value. Keeps what was typed, so separators (", " or a new line) survive until the next item is entered. */
+function ParsedField<T>({ value, parse, format, onChange, area }: { value: T; parse: (s: string) => T; format: (v: T) => string; onChange: (v: T) => void; area?: number }) {
+  const [draft, setDraft] = useState(() => format(value));
+  const text = format(value);
+  useEffect(() => { setDraft((d) => (format(parse(d)) === text ? d : text)); }, [text]);
+  const edit = (s: string) => { setDraft(s); onChange(parse(s)); };
+  return area ? <textarea rows={area} value={draft} onChange={(e) => edit(e.target.value)} /> : <input value={draft} onChange={(e) => edit(e.target.value)} />;
+}
+
+const parseSkills = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
+const formatSkills = (a: string[]) => a.join(", ");
+type Link = { label: string; url: string };
+const parseLinks = (s: string): Link[] => unlines(s).map((l) => { const [label, url] = l.split("|").map((x) => x.trim()); return { label, url: url || "" }; });
+const formatLinks = (a: Link[]) => lines(a.map((l) => `${l.label} | ${l.url}`));
+
+/** Drop blank lines left in the bullet and achievement boxes. */
+function clean(d: any) {
+  const c = structuredClone(d);
+  const tidy = (a: string[] = []) => a.map((x) => x.trim()).filter(Boolean);
+  for (const k of ["experience", "projects"]) for (const x of c[k] || []) x.bullets = tidy(x.bullets);
+  c.achievements = tidy(c.achievements);
+  return c;
+}
+
 export default function Profile() {
   const [p, setP] = useState<any>(null);
   const [saved, setSaved] = useState("");
@@ -27,7 +51,7 @@ export default function Profile() {
   const set = (fn: (d: any) => void) => { const d = structuredClone(p); fn(d); setP(d); };
   async function save() {
     try {
-      const body = raw != null ? JSON.parse(raw) : p;
+      const body = clean(raw != null ? JSON.parse(raw) : p);
       setP(await api("/profile", { method: "PUT", body: JSON.stringify(body) }));
       setRaw(null);
       setSaved("saved ✓");
@@ -35,7 +59,8 @@ export default function Profile() {
     setTimeout(() => setSaved(""), 2500);
   }
 
-  const List = ({ k, title, blank, render }: { k: string; title: string; blank: () => any; render: (x: any, i: number) => React.ReactNode }) => (
+  // Called as a function, not rendered as <List>: a component defined here would remount on every keystroke and lose focus.
+  const list = ({ k, title, blank, render }: { k: string; title: string; blank: () => any; render: (x: any, i: number) => React.ReactNode }) => (
     <Panel>
       <div className="row" style={{ justifyContent: "space-between" }}>
         <span className="label">{title} · {p[k].length}</span>
@@ -80,8 +105,10 @@ export default function Profile() {
                 <Field key={f} label={f} value={p.header[f]} onChange={(v) => set((d) => (d.header[f] = v))} />
               ))}
             </div>
-            <Field label="links (label | url per line)" area={2} value={lines(p.header.links.map((l: any) => `${l.label} | ${l.url}`))}
-              onChange={(v) => set((d) => (d.header.links = unlines(v).map((s) => { const [label, url] = s.split("|").map((x) => x.trim()); return { label, url: url || "" }; })))} />
+            <div style={{ marginBottom: 10 }}>
+              <label className="label">links (label | url per line)</label>
+              <ParsedField area={2} value={p.header.links as Link[]} parse={parseLinks} format={formatLinks} onChange={(v) => set((d) => (d.header.links = v))} />
+            </div>
             <Field label="base summary" area={4} value={p.summary || ""} onChange={(v) => set((d) => (d.summary = v))} />
           </Panel>
 
@@ -93,13 +120,13 @@ export default function Profile() {
             {p.skills.map((s: any, i: number) => (
               <div key={i} style={{ display: "grid", gridTemplateColumns: "180px 1fr 30px", gap: 10, marginBottom: 8 }}>
                 <input value={s.category} onChange={(e) => set((d) => (d.skills[i].category = e.target.value))} />
-                <input value={s.items.join(", ")} onChange={(e) => set((d) => (d.skills[i].items = e.target.value.split(",").map((x: string) => x.trim()).filter(Boolean)))} />
+                <ParsedField value={s.items as string[]} parse={parseSkills} format={formatSkills} onChange={(v) => set((d) => (d.skills[i].items = v))} />
                 <button className="btn sm ghost" onClick={() => set((d) => d.skills.splice(i, 1))}>×</button>
               </div>
             ))}
           </Panel>
 
-          <List k="experience" title="experience" blank={() => ({ id: rid(), company: "", title: "", dates: "", bullets: [] })} render={(x, i) => (
+          {list({ k: "experience", title: "experience", blank: () => ({ id: rid(), company: "", title: "", dates: "", bullets: [] }), render: (x, i) => (
             <>
               <div className="grid3">
                 <Field label="company" value={x.company} onChange={(v) => set((d) => (d.experience[i].company = v))} />
@@ -108,9 +135,9 @@ export default function Profile() {
               </div>
               <Field label="all bullets (master list — AI picks & rewrites)" area={6} value={lines(x.bullets)} onChange={(v) => set((d) => (d.experience[i].bullets = v.split("\n")))} />
             </>
-          )} />
+          ) })}
 
-          <List k="projects" title="projects (all of them — AI picks 3–4)" blank={() => ({ id: rid(), name: "", tech: "", bullets: [] })} render={(x, i) => (
+          {list({ k: "projects", title: "projects (all of them — AI picks 3–4)", blank: () => ({ id: rid(), name: "", tech: "", bullets: [] }), render: (x, i) => (
             <>
               <div className="grid2">
                 <Field label="name" value={x.name} onChange={(v) => set((d) => (d.projects[i].name = v))} />
@@ -118,15 +145,15 @@ export default function Profile() {
               </div>
               <Field label="bullets / details" area={3} value={lines(x.bullets)} onChange={(v) => set((d) => (d.projects[i].bullets = v.split("\n")))} />
             </>
-          )} />
+          ) })}
 
-          <List k="education" title="education" blank={() => ({ degree: "", school: "", dates: "", extra: "" })} render={(x, i) => (
+          {list({ k: "education", title: "education", blank: () => ({ degree: "", school: "", dates: "", extra: "" }), render: (x, i) => (
             <div className="grid2">
               {["degree", "school", "dates", "extra"].map((f) => (
                 <Field key={f} label={f} value={x[f]} onChange={(v) => set((d) => (d.education[i][f] = v))} />
               ))}
             </div>
-          )} />
+          ) })}
 
           <Panel>
             <span className="label">achievements (one per line)</span>

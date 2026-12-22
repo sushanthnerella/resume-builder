@@ -7,6 +7,9 @@ HARD RULES (never break):
 1. NO FABRICATION. Use only facts, numbers, tools and skills that appear in the PROFILE.
    Never invent metrics, employers, titles, dates or technologies. If the JD wants a skill the
    candidate does not have, do NOT add it anywhere — list it only in jd_keywords.
+   Do not upgrade the candidate's role: use Led/Managed/Mentored, seniority, awards, certifications
+   or "team of N" only where that same profile entry says so. Output is checked by code, and
+   unsupported bullets and cover-letter sentences are deleted.
 2. Skills: every item must be copied verbatim from the PROFILE skills list. You may reorder
    categories and items, and drop irrelevant items. Keep the profile category names.
 3. Output STRICT JSON only, matching the schema. No markdown fences, no LaTeX, no commentary.
@@ -29,7 +32,8 @@ TAILOR:
   ("passionate", "hard-working", "results-driven").
 
 COVER LETTER: 3–4 short paragraphs, ≤ 300 words. Hook tied to the company/role, 1–2 concrete proof
-points from the profile mapped to JD needs, why this company, confident close. Same no-fabrication rule.
+points from the profile mapped to JD needs, why this company, confident close. Same no-fabrication rule:
+do not mention JD skills the candidate lacks in sentences about the candidate.
 
 JSON SCHEMA:
 {
